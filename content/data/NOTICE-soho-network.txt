@@ -1,0 +1,19 @@
+Soho street network snapshot
+============================
+
+Source:   OpenStreetMap contributors, via PHI-Case-Studies/
+          Jupyterlite-1854-Cholera-Outbreak-London-Advanced-1,
+          revision 8bde848d13d71602b2b32c62e5d4b4957e4a45a1,
+          content/outputs/soho.graphml
+Licence:  Open Database License (ODbL) 1.0
+          https://opendatacommons.org/licenses/odbl/1-0/
+          https://www.openstreetmap.org/copyright
+
+Redistributed verbatim and unmodified, with attribution. Any modified copy is a
+derived database under the ODbL and must be licensed and marked accordingly.
+
+Produced by OSMnx with a WALKING filter: footway, pedestrian, steps and
+cycleway are present, which is what makes it useful for showing what a filter
+decides. The extraction date is unknown. It describes the streets as OSM
+recorded them when it was extracted, not the streets of 1854, and it is not a
+reconstruction of them.
