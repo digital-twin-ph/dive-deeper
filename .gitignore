@@ -1,0 +1,5 @@
+_output/
+.venv/
+.cache/
+.jupyterlite.doit.db
+__pycache__/

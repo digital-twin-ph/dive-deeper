@@ -1,0 +1,7 @@
+# Build-time only: produces the static JupyterLite site. These do not run in the browser.
+# Pinned to the same versions as the Validation Lab, so a notebook moved between the two
+# repositories meets the same builder.
+jupyterlite-core==0.8.6
+jupyterlite-pyodide-kernel==0.8.6
+# Required by jupyterlite-core to add custom content (our notebooks) to the site.
+jupyter-server==2.18.0
