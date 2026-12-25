@@ -21,16 +21,27 @@ that reason.
 from __future__ import annotations
 
 import argparse
+import json
 import platform
 import sys
 import time
 from pathlib import Path
 
-import nbformat
-from nbclient import NotebookClient
-from nbclient.exceptions import CellExecutionError
 
 CONTENT = Path(__file__).resolve().parent.parent / "content"
+
+
+def run_together(path: Path) -> list[tuple[int, int]]:
+    """Lines of a cell's source stored without their newline, as (cell, line). Jupyter joins a
+    cell's lines as stored, so a markdown heading with no newline runs into the paragraph
+    under it. Read from the file itself: nbformat joins the lines before a cell is seen.
+    Found 2026-12-25 in every markdown cell of both lessons (112 and 90 lines)."""
+    found = []
+    for index, cell in enumerate(json.loads(path.read_text(encoding="utf-8"))["cells"]):
+        source = cell.get("source", [])
+        if isinstance(source, list):
+            found += [(index, line) for line, text in enumerate(source[:-1]) if not text.endswith("\n")]
+    return found
 
 
 def failing_cells(notebook) -> list[tuple[int, str]]:
@@ -47,6 +58,15 @@ def failing_cells(notebook) -> list[tuple[int, str]]:
 
 def run(path: Path, timeout: int) -> tuple[bool, str, float]:
     started = time.monotonic()
+    joined = run_together(path)
+    if joined:
+        cells = len({cell for cell, _ in joined})
+        return False, (f"{len(joined)} lines stored without their newline, in {cells} cells; "
+                       f"first at cell {joined[0][0]}, line {joined[0][1]}"), time.monotonic() - started
+    # Imported here so the check above runs on a machine without the execution environment.
+    import nbformat
+    from nbclient import NotebookClient
+    from nbclient.exceptions import CellExecutionError
     notebook = nbformat.read(path, as_version=4)
     client = NotebookClient(
         notebook, timeout=timeout, kernel_name="python3",
